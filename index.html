@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aroma Cafe | Cozy Coffee Shop Near Campus</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+    --brown:#6f4e37;
+    --dark-brown:#4a3122;
+    --cream:#fff8ef;
+    --light:#f7efe5;
+    --accent:#d8b08c;
+    --white:#ffffff;
+    --shadow:0 10px 30px rgba(0,0,0,0.1);
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Poppins',sans-serif;
+    background:var(--cream);
+    color:#333;
+    line-height:1.6;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+.container{
+    width:90%;
+    max-width:1200px;
+    margin:auto;
+}
+
+/* Header */
+header{
+    background:rgba(255,248,239,0.95);
+    position:sticky;
+    top:0;
+    z-index:1000;
+    box-shadow:0 2px 10px rgba(0,0,0,0.08);
+}
+
+.navbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:15px 0;
+}
+
+.logo{
+    font-size:1.8rem;
+    font-weight:700;
+    color:var(--brown);
+}
+
+.nav-links{
+    display:flex;
+    gap:25px;
+}
+
+.nav-links a{
+    text-decoration:none;
+    color:#333;
+    font-weight:500;
+}
+
+.nav-links a:hover{
+    color:var(--brown);
+}
+
+/* Hero */
+.hero{
+    min-height:90vh;
+    background:
+    linear-gradient(rgba(0,0,0,0.45),rgba(0,0,0,0.45)),
+    url('https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=1400&q=80');
+    background-size:cover;
+    background-position:center;
+    display:flex;
+    align-items:center;
+    text-align:center;
+    color:white;
+}
+
+.hero-content{
+    max-width:800px;
+    margin:auto;
+}
+
+.hero h1{
+    font-size:3.5rem;
+    margin-bottom:15px;
+}
+
+.hero p{
+    font-size:1.1rem;
+    margin-bottom:30px;
+}
+
+.btn{
+    display:inline-block;
+    padding:14px 28px;
+    border-radius:50px;
+    text-decoration:none;
+    font-weight:600;
+    transition:.3s;
+}
+
+.btn-primary{
+    background:var(--brown);
+    color:white;
+}
+
+.btn-primary:hover{
+    background:var(--dark-brown);
+}
+
+.btn-whatsapp{
+    background:#25D366;
+    color:white;
+    margin-left:10px;
+}
+
+/* Section */
+section{
+    padding:80px 0;
+}
+
+.section-title{
+    text-align:center;
+    margin-bottom:50px;
+}
+
+.section-title h2{
+    font-size:2.2rem;
+    color:var(--brown);
+}
+
+.section-title p{
+    color:#666;
+}
+
+/* Menu */
+.menu-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:25px;
+}
+
+.menu-card{
+    background:white;
+    padding:25px;
+    border-radius:16px;
+    box-shadow:var(--shadow);
+    text-align:center;
+}
+
+.menu-card h3{
+    color:var(--brown);
+    margin-bottom:10px;
+}
+
+/* Offers */
+.offers{
+    background:var(--light);
+}
+
+.offer-box{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+}
+
+.offer{
+    background:white;
+    padding:25px;
+    border-left:5px solid var(--brown);
+    border-radius:12px;
+    box-shadow:var(--shadow);
+}
+
+/* Gallery */
+.gallery-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:15px;
+}
+
+.gallery-grid img{
+    width:100%;
+    height:250px;
+    object-fit:cover;
+    border-radius:15px;
+}
+
+/* Reviews */
+.review-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:25px;
+}
+
+.review{
+    background:white;
+    padding:25px;
+    border-radius:15px;
+    box-shadow:var(--shadow);
+}
+
+.stars{
+    color:gold;
+    margin-bottom:10px;
+}
+
+/* Map */
+.map iframe{
+    width:100%;
+    height:400px;
+    border:none;
+    border-radius:16px;
+}
+
+/* Contact */
+.contact-wrapper{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:40px;
+}
+
+.contact-info{
+    background:white;
+    padding:30px;
+    border-radius:15px;
+    box-shadow:var(--shadow);
+}
+
+.contact-form{
+    background:white;
+    padding:30px;
+    border-radius:15px;
+    box-shadow:var(--shadow);
+}
+
+.contact-form input,
+.contact-form textarea{
+    width:100%;
+    padding:14px;
+    margin-bottom:15px;
+    border:1px solid #ddd;
+    border-radius:8px;
+}
+
+.contact-form button{
+    width:100%;
+    border:none;
+    cursor:pointer;
+}
+
+/* Footer */
+footer{
+    background:var(--dark-brown);
+    color:white;
+    text-align:center;
+    padding:25px;
+}
+
+/* Floating WhatsApp */
+.whatsapp-float{
+    position:fixed;
+    right:20px;
+    bottom:20px;
+    background:#25D366;
+    color:white;
+    text-decoration:none;
+    width:60px;
+    height:60px;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:28px;
+    box-shadow:0 5px 20px rgba(0,0,0,0.25);
+}
+
+/* Responsive */
+@media(max-width:768px){
+
+.hero h1{
+    font-size:2.3rem;
+}
+
+.navbar{
+    flex-direction:column;
+    gap:10px;
+}
+
+.nav-links{
+    flex-wrap:wrap;
+    justify-content:center;
+}
+
+.contact-wrapper{
+    grid-template-columns:1fr;
+}
+
+.btn{
+    display:block;
+    margin:10px auto;
+    width:max-content;
+}
+
+.btn-whatsapp{
+    margin-left:auto;
+}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="container navbar">
+        <div class="logo">☕ Aroma Cafe</div>
+
+        <nav class="nav-links">
+            <a href="#menu">Menu</a>
+            <a href="#offers">Offers</a>
+            <a href="#gallery">Gallery</a>
+            <a href="#reviews">Reviews</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="container hero-content">
+        <h1>Your Cozy Coffee Spot Near Campus</h1>
+        <p>
+            Fresh coffee, delicious snacks, free Wi-Fi, and a warm atmosphere
+            perfect for students, families, and local residents.
+        </p>
+
+        <a href="#menu" class="btn btn-primary">Explore Menu</a>
+        <a href="https://wa.me/919999999999" class="btn btn-whatsapp">
+            Order on WhatsApp
+        </a>
+    </div>
+</section>
+
+<!-- MENU -->
+<section id="menu">
+    <div class="container">
+        <div class="section-title">
+            <h2>Menu Highlights</h2>
+            <p>Our customer favorites</p>
+        </div>
+
+        <div class="menu-grid">
+            <div class="menu-card">
+                <h3>Cappuccino</h3>
+                <p>Rich espresso with creamy foam.</p>
+                <strong>₹149</strong>
+            </div>
+
+            <div class="menu-card">
+                <h3>Cold Coffee</h3>
+                <p>Perfect refreshment for warm days.</p>
+                <strong>₹179</strong>
+            </div>
+
+            <div class="menu-card">
+                <h3>Chocolate Brownie</h3>
+                <p>Fresh baked and served warm.</p>
+                <strong>₹129</strong>
+            </div>
+
+            <div class="menu-card">
+                <h3>Veg Sandwich</h3>
+                <p>Loaded with fresh vegetables.</p>
+                <strong>₹159</strong>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- OFFERS -->
+<section id="offers" class="offers">
+    <div class="container">
+        <div class="section-title">
+            <h2>Daily Offers</h2>
+            <p>Special deals every day</p>
+        </div>
+
+        <div class="offer-box">
+            <div class="offer">
+                <h3>Student Special</h3>
+                <p>10% off on coffee with valid student ID.</p>
+            </div>
+
+            <div class="offer">
+                <h3>Family Combo</h3>
+                <p>Buy 3 beverages and get 1 free pastry.</p>
+            </div>
+
+            <div class="offer">
+                <h3>Happy Hours</h3>
+                <p>4 PM – 6 PM: Flat 20% off on cold beverages.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+    <div class="container">
+        <div class="section-title">
+            <h2>Photo Gallery</h2>
+            <p>A glimpse of Aroma Cafe</p>
+        </div>
+
+        <div class="gallery-grid">
+            <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=600&q=80" alt="">
+            <img src="https://images.unsplash.com/photo-1521017432531-fbd92d768814?auto=format&fit=crop&w=600&q=80" alt="">
+            <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=600&q=80" alt="">
+            <img src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?auto=format&fit=crop&w=600&q=80" alt="">
+        </div>
+    </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews">
+    <div class="container">
+        <div class="section-title">
+            <h2>Customer Reviews</h2>
+            <p>What our guests say</p>
+        </div>
+
+        <div class="review-grid">
+            <div class="review">
+                <div class="stars">★★★★★</div>
+                <p>
+                    Great coffee and peaceful atmosphere for studying.
+                </p>
+                <strong>– Rahul</strong>
+            </div>
+
+            <div class="review">
+                <div class="stars">★★★★★</div>
+                <p>
+                    Friendly staff and delicious snacks. Perfect family stop.
+                </p>
+                <strong>– Priya</strong>
+            </div>
+
+            <div class="review">
+                <div class="stars">★★★★★</div>
+                <p>
+                    My favorite cafe near campus. Fast Wi-Fi and comfy seating.
+                </p>
+                <strong>– Aman</strong>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- MAP -->
+<section>
+    <div class="container">
+        <div class="section-title">
+            <h2>Find Us</h2>
+            <p>Conveniently located near the college campus</p>
+        </div>
+
+        <div class="map">
+            <iframe
+            src="https://maps.google.com/maps?q=coffee%20shop&t=&z=13&ie=UTF8&iwloc=&output=embed">
+            </iframe>
+        </div>
+    </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+    <div class="container">
+        <div class="section-title">
+            <h2>Contact Us</h2>
+            <p>We would love to hear from you</p>
+        </div>
+
+        <div class="contact-wrapper">
+
+            <div class="contact-info">
+                <h3>Aroma Cafe</h3>
+                <p><strong>📍 Address:</strong> Near College Campus, Main Road</p>
+                <p><strong>📞 Phone:</strong> +91 98765 43210</p>
+                <p><strong>✉ Email:</strong> hello@aromacafe.com</p>
+                <p><strong>⏰ Hours:</strong> 8:00 AM – 10:00 PM</p>
+
+                <br>
+
+                <a href="tel:+919876543210" class="btn btn-primary">
+                    Call Now
+                </a>
+            </div>
+
+            <form class="contact-form">
+                <input type="text" placeholder="Your Name" required>
+                <input type="email" placeholder="Email Address" required>
+                <input type="tel" placeholder="Phone Number">
+                <textarea rows="5" placeholder="Your Message"></textarea>
+
+                <button class="btn btn-primary">
+                    Send Message
+                </button>
+            </form>
+
+        </div>
+    </div>
+</section>
+
+<footer>
+    <p>
+        © 2026 Aroma Cafe. Fresh Coffee • Friendly Atmosphere • Community Vibes
+    </p>
+</footer>
+
+<a href="https://wa.me/919999999999" class="whatsapp-float">
+💬
+</a>
+
+</body>
+</html>
